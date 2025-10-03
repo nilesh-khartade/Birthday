@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shruti! 🎉</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+#loginBox, #messageBox {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 350px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+input[type="text"], input[type="date"] {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff4d6d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+}
+button:hover { background-color: #ff1a4d; }
+.message {
+    background-color: #ffe6e6;
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 15px;
+    color: #ff1a4d;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+.confetti, .balloon, .sparkle, .firework { position: fixed; z-index: 1; pointer-events: none; }
+.balloon {
+    width: 40px; height: 60px; border-radius: 50%; background-color: red;
+    cursor: pointer; animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-150px) rotate(360deg); }
+}
+.sparkle {
+    width: 10px; height: 10px; background: yellow; border-radius: 50%;
+    animation: sparkleAnim linear infinite;
+}
+@keyframes sparkleAnim {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+.firework {
+    width: 10px; height: 10px; border-radius: 50%; position: absolute;
+    background-color: #ffdd00; animation: fireworkAnim 0.6s forwards;
+}
+@keyframes fireworkAnim { 0% {transform: scale(0); opacity: 1;} 100% {transform: scale(2); opacity: 0;} }
+</style>
+</head>
+<body>
+
+<div id="loginBox">
+    <h1>🎉 Birthday Surprise 🎉</h1>
+    <p>Enter your name:</p>
+    <input type="text" id="username" placeholder="Your name"><br>
+    <p>Select your birthdate:</p>
+    <input type="date" id="birthdate"><br>
+    <button onclick="checkLogin()">Open Your Wishes</button>
+    <p id="error" style="color:red; margin-top:10px;"></p>
+</div>
+
+<div id="messageBox" style="display:none;">
+    <h1>Happy Birthday Shruti! 💖🎂</h1>
+    <div id="messages"></div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctName = 'shruti';
+const correctDate = '2009-10-04';
+const messages = [
+"💖 Happy Birthday, my amazing sister! You are one in a million! 💖",
+"🎂 May your day be full of laughter, fun, and endless chocolate! 🍫",
+"😜 I wish I could be there to hug, tease, and annoy you today!",
+"🌟 You’re going to shine brighter than ever this year!",
+"😂 Remember all the silly things we’ll do together one day!",
+"🥳 Eat cake, dance, laugh, and enjoy every single moment!",
+"💝 Distance can’t stop me from sending you love and happiness!",
+"🎉 Wishing you countless smiles and unforgettable memories!",
+"🌈 May your life be as colorful as a rainbow!",
+"🍰 Hope your cake is huge and your wishes come true!",
+"🎁 Lots of gifts and surprises coming your way!",
+"💫 You’re magical and deserve all the magic today!",
+"👑 Always stay the queen of fun and happiness!",
+"🎈 May every balloon carry your dreams high!",
+"😂 Keep laughing at everything silly!",
+"💌 Sending hugs, kisses, and endless love!",
+"🔥 Stay strong, confident, and unstoppable!",
+"🎶 Dance like nobody is watching today!",
+"🌹 Bloom beautifully like a rose every year!",
+"🌟 Shine bright, my superstar sister!"
+];
+
+let currentMsg = 0;
+
+function checkLogin() {
+    const username = document.getElementById('username').value.toLowerCase();
+    const birthdate = document.getElementById('birthdate').value;
+    const error = document.getElementById('error');
+    if(username === correctName && birthdate === correctDate) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('messageBox').style.display = 'block';
+        document.getElementById('bgMusic').play();
+        createConfetti(); createBalloons(); createSparkles(); showMessagesSlideshow();
+    } else { error.textContent = 'Incorrect name or birthdate! Try again.'; }
+}
+
+function showMessagesSlideshow() {
+    const messagesDiv = document.getElementById('messages'); messagesDiv.innerHTML=''; currentMsg=0;
+    function showNext() {
+        if(currentMsg<messages.length){
+            const div=document.createElement('div');
+            div.className='message'; div.textContent=messages[currentMsg];
+            messagesDiv.appendChild(div); triggerFirework(); currentMsg++;
+            setTimeout(showNext,2500);
+        }
+    } showNext();
+}
+
+function createConfetti() {
+    for(let i=0;i<100;i++){
+        const c=document.createElement('div'); c.className='confetti';
+        c.style.width=c.style.height=(5+Math.random()*10)+'px';
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.top=Math.random()*window.innerHeight+'px';
+        c.style.backgroundColor=`hsl(${Math.random()*360}, 100%, 50%)`;
+        document.body.appendChild(c);
+        c.animate([{transform:'translateY(0)'},{transform:`translateY(${window.innerHeight+100}px)`}],
+        {duration:4000+Math.random()*3000, iterations:Infinity});
+    }
+}
+
+function createBalloons() {
+    const colors=['#ff4d6d','#ffcc33','#33ccff','#66ff66','#ff66ff'];
+    for(let i=0;i<20;i++){
+        const b=document.createElement('div'); b.className='balloon';
+        b.style.left=Math.random()*window.innerWidth+'px';
+        b.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+        b.style.width=b.style.height=(30+Math.random()*30)+'px';
+        b.style.animationDuration=(5+Math.random()*5)+'s';
+        b.onclick=function(){burstBalloon(this)};
+        document.body.appendChild(b);
+    }
+}
+
+function burstBalloon(balloon){
+    const emojiArray=['🎉','💖','🍫','🎂','🎈','💌','🌟','😂','🥳'];
+    for(let i=0;i<10;i++){
+        const e=document.createElement('div'); e.textContent=emojiArray[Math.floor(Math.random()*emojiArray.length)];
+        e.style.position='absolute'; e.style.left=balloon.offsetLeft+'px'; e.style.top=balloon.offsetTop+'px';
+        e.style.fontSize=(15+Math.random()*15)+'px'; e.style.opacity=1; e.style.transition='all 1s ease-out';
+        document.body.appendChild(e);
+        setTimeout(()=>{ e.style.top=(balloon.offsetTop-100-Math.random()*100)+'px';
+        e.style.left=(balloon.offsetLeft+Math.random()*100-50)+'px'; e.style.opacity=0; },10);
+        setTimeout(()=>e.remove(),1000);
+    } balloon.remove(); setTimeout(createBalloons,1000); // respawn balloon
+}
+
+function createSparkles() {
+    for(let i=0;i<50;i++){
+        const s=document.createElement('div'); s.className='sparkle';
+        s.style.left=Math.random()*window.innerWidth+'px';
+        s.style.top=Math.random()*window.innerHeight+'px';
+        s.style.animationDuration=(1+Math.random()*2)+'s';
+        document.body.appendChild(s);
+    }
+}
+
+function triggerFirework() {
+    for(let i=0;i<20;i++){
+        const f=document.createElement('div'); f.className='firework';
+        f.style.left=(Math.random()*window.innerWidth)+'px';
+        f.style.top=(Math.random()*window.innerHeight)+'px';
+        f.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),600);
+    }
+}
+</script>
+</body>
+</html>
